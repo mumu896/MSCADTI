@@ -1,0 +1,63 @@
+Redumixdti(
+  (drug_extractor): MoleculeGCN(
+    (init_linear): Linear(in_features=75, out_features=128, bias=False)
+    (gcn): GCN(
+      (gnn_layers): ModuleList(
+        (0-2): 3 x GCNLayer(
+          (graph_conv): GraphConv(in=128, out=128, normalization=none, activation=<function relu at 0x0000017A880A31F0>)
+          (dropout): Dropout(p=0.0, inplace=False)
+          (res_connection): Linear(in_features=128, out_features=128, bias=True)
+          (bn_layer): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+    )
+  )
+  (prot_extractor): ProteinCNN(
+    (embedding): Embedding(26, 128, padding_idx=0)
+    (conv1): Conv1d(128, 128, kernel_size=(3,), stride=(1,))
+    (bn1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (conv2): Conv1d(128, 128, kernel_size=(6,), stride=(1,))
+    (bn2): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (conv3): Conv1d(128, 128, kernel_size=(9,), stride=(1,))
+    (bn3): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  )
+  (ema_d): EMARU(
+    (softmax): Softmax(dim=-1)
+    (agp): AvgPool2d(kernel_size=(290, 1), stride=(290, 1), padding=0)
+    (pool_h): AvgPool2d(kernel_size=(1, 1), stride=(1, 1), padding=0)
+    (pool_w): AvgPool2d(kernel_size=(290, 1), stride=(290, 1), padding=0)
+    (gn): GroupNorm(16, 16, eps=1e-05, affine=True)
+    (conv1x1): Conv2d(16, 16, kernel_size=(1, 1), stride=(1, 1))
+    (conv3x3): Conv2d(16, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (sigomid): Sigmoid()
+  )
+  (ema_p): EMARU(
+    (softmax): Softmax(dim=-1)
+    (agp): AvgPool2d(kernel_size=(1185, 1), stride=(1185, 1), padding=0)
+    (pool_h): AvgPool2d(kernel_size=(1, 1), stride=(1, 1), padding=0)
+    (pool_w): AvgPool2d(kernel_size=(1185, 1), stride=(1185, 1), padding=0)
+    (gn): GroupNorm(16, 16, eps=1e-05, affine=True)
+    (conv1x1): Conv2d(16, 16, kernel_size=(1, 1), stride=(1, 1))
+    (conv3x3): Conv2d(16, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (sigomid): Sigmoid()
+  )
+  (fusion): MBCA(
+    (positional_drug): PositionalEncoding()
+    (positional_prot): PositionalEncoding()
+    (attn_map): AttenMapNHeads(
+      (f_q): Linear(in_features=128, out_features=128, bias=True)
+      (f_k): Linear(in_features=128, out_features=128, bias=True)
+    )
+    (attention_fc_dp): Linear(in_features=8, out_features=128, bias=True)
+    (attention_fc_pd): Linear(in_features=8, out_features=128, bias=True)
+  )
+  (mlp_classifier): DropoutMLP(
+    (dropout1): Dropout(p=0.1, inplace=False)
+    (dropout2): Dropout(p=0.1, inplace=False)
+    (dropout3): Dropout(p=0.1, inplace=False)
+    (fc1): Linear(in_features=256, out_features=512, bias=True)
+    (fc2): Linear(in_features=512, out_features=512, bias=True)
+    (fc3): Linear(in_features=512, out_features=256, bias=True)
+    (out): Linear(in_features=256, out_features=2, bias=True)
+  )
+)

@@ -1,0 +1,35 @@
+Data:
+  KFold: 5
+  Path: ./datasets
+Drug:
+  GCN_Activation: None
+  Hidden_Layers: [128, 128, 128]
+  Max_Nodes: 290
+  Node_In_Embedding: 128
+  Node_In_Feat: 75
+  Padding: True
+Global:
+  Batch_Size: 32
+  LR: 5e-05
+  Max_Epoch: 100
+  Seed: 42
+MBCA:
+  Attn_Dropout_Rate: 0.3
+  Hidden_Size: 128
+  Num_Heads: 8
+  Num_Layers: 12
+MLP:
+  Binary: 2
+  Hidden_Dim: 512
+  In_Dim: 128
+  Out_Dim: 64
+Protein:
+  After_CNN_Length: 1185
+  Embedding_Dim: 128
+  Kernel_Size: [3, 6, 9]
+  Max_Length: 1200
+  Num_Filters: [128, 128, 128]
+  Padding: True
+Result:
+  Output_Dir: ./output
+  Save_Model: True
